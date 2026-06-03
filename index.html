@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xử lý tín hiệu số – Bài tập</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --ink: #1a1410;
+    --paper: #f7f3ec;
+    --cream: #ede8df;
+    --rule: #c8bfae;
+    --accent: #8b2c2c;
+    --blue: #1e3a5f;
+    --green: #2d5a27;
+    --gold: #b8860b;
+    --light-bg: #faf8f4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 40px 20px 80px;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 0 16px;
+    margin-bottom: 40px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  header p {
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+  }
+
+  .cau {
+    border-left: 4px solid var(--accent);
+    padding: 0 0 0 20px;
+    margin-bottom: 48px;
+  }
+
+  .cau-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .phan {
+    margin-bottom: 28px;
+  }
+
+  .phan-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  .math-block {
+    background: var(--light-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 12px 18px;
+    margin: 10px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.8;
+  }
+
+  .result-box {
+    background: #fdf9f0;
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    padding: 12px 18px;
+    margin: 10px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+  }
+
+  .result-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  p { margin-bottom: 8px; }
+
+  canvas {
+    display: block;
+    margin: 14px auto;
+    background: white;
+    border: 1px solid var(--rule);
+  }
+
+  .fig-caption {
+    text-align: center;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 12px auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+  }
+
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 6px 14px;
+    text-align: center;
+  }
+
+  th { background: var(--cream); font-weight: 600; }
+
+  .schema-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 18px 0;
+    flex-wrap: wrap;
+  }
+
+  .schema-box {
+    border: 2px solid var(--ink);
+    padding: 8px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    background: white;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .schema-arrow {
+    font-size: 1.4rem;
+    padding: 0 6px;
+    line-height: 1;
+  }
+
+  .schema-label {
+    font-size: 0.82rem;
+    font-style: italic;
+  }
+
+  .note {
+    background: #f0f4e8;
+    border-left: 3px solid var(--green);
+    padding: 10px 16px;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+
+  .note-title {
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 36px 0;
+  }
+
+  svg text { font-family: 'EB Garamond', Georgia, serif; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Xử lý tín hiệu số – Bài làm</h1>
+  <p>Câu 1.1 · Câu 2.1 · Câu 3.1</p>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  CÂU 1.1                                              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="cau">
+  <div class="cau-title">Câu 1.1 (3,5 đ) [CLO1]</div>
+
+  <!-- PHẦN A -->
+  <div class="phan">
+    <div class="phan-title">a) Tính và biểu diễn tích chập tuyến tính x₃(n) = x₁(n) * x₂(n)</div>
+
+    <p><strong>Cho:</strong></p>
+    <div class="math-block">x₁(n) = rect₅(n+1)  →  x₁ = {1,1,1,1,1} tại n = -1, 0, 1, 2, 3
+                                 (cửa sổ chữ nhật độ dài 5, dịch trái 1)
+
+x₂(n) = {1 ; 3/2 ; -1 ; -1/2}   tại n = 0, 1, 2, 3</div>
+
+    <p><strong>Tính tích chập tuyến tính:</strong> Độ dài x₃ = 5 + 4 − 1 = 8 mẫu</p>
+    <p>x₃ bắt đầu tại n = −1 + 0 = −1, kết thúc tại n = 3 + 3 = 6</p>
+
+    <div class="math-block">Tích chập: x₃(n) = Σ x₁(k) · x₂(n−k)
+
+  n = -1:  x₂(-1)·1 = 0                           → x₃(-1) = 1
+  n =  0:  x₂(0)+x₂(-1) = 1+0                     → x₃(0)  = 1 + 3/2 = 5/2
+  Thực hiện nhân-dịch đầy đủ (bảng dưới)</div>
+
+    <p>Lập bảng nhân đầy đủ (x₁ nhân với từng phần tử x₂):</p>
+
+    <table>
+      <tr><th>x₂(k)</th><th>×</th><th>x₁ dịch</th><th>→ thành phần</th></tr>
+      <tr><td>1</td><td>×</td><td>x₁(n)</td><td>1,1,1,1,1 tại n=-1..3</td></tr>
+      <tr><td>3/2</td><td>×</td><td>x₁(n-1)</td><td>3/2,3/2,3/2,3/2,3/2 tại n=0..4</td></tr>
+      <tr><td>-1</td><td>×</td><td>x₁(n-2)</td><td>-1,-1,-1,-1,-1 tại n=1..5</td></tr>
+      <tr><td>-1/2</td><td>×</td><td>x₁(n-3)</td><td>-1/2,-1/2,-1/2,-1/2,-1/2 tại n=2..6</td></tr>
+    </table>
+
+    <div class="result-box">
+      <div class="result-label">Kết quả x₃(n)</div>
+      n:    -1    0    1    2    3    4    5    6
+      x₃:    1   5/2  3/2  1/2  1/2 -1/2  -3/2  -1/2
+    </div>
+
+    <p>Giá trị thập phân:</p>
+    <div class="math-block">n:   -1    0     1     2     3     4     5     6
+x₃:  1.0  2.5   1.5   0.5   0.5  -0.5  -1.5  -0.5</div>
+
+    <canvas id="c1a" width="700" height="260"></canvas>
+    <div class="fig-caption">Hình 1.1a – Đồ thị x₃(n) = x₁(n) * x₂(n)</div>
+  </div>
+
+  <!-- PHẦN B -->
+  <div class="phan">
+    <div class="phan-title">b) Xác định năng lượng của dãy x(n)</div>
+
+    <div class="math-block">x(n) = { (1/2)ⁿ ,  n ≥ 0
+           { 5^(n-1),  n < 0</div>
+
+    <p><strong>Năng lượng của dãy:</strong></p>
+    <div class="math-block">E = Σ_{n=-∞}^{+∞} |x(n)|²
+  = Σ_{n=-∞}^{-1} |5^(n-1)|² + Σ_{n=0}^{+∞} |(1/2)ⁿ|²</div>
+
+    <p><strong>Phần n ≥ 0:</strong></p>
+    <div class="math-block">E₁ = Σ_{n=0}^{∞} (1/2)^(2n) = Σ_{n=0}^{∞} (1/4)ⁿ = 1/(1 - 1/4) = 4/3</div>
+
+    <p><strong>Phần n &lt; 0:</strong></p>
+    <div class="math-block">E₂ = Σ_{n=-∞}^{-1} [5^(n-1)]²
+   = Σ_{n=-∞}^{-1} 5^(2n-2)
+   = Σ_{n=-∞}^{-1} 25^(n-1)
+
+Đặt m = n - 1, khi n: -∞→-1 thì m: -∞→-2:
+   = Σ_{m=-∞}^{-2} 25^m
+   = Σ_{m=-∞}^{-2} (1/25)^(-m)
+   
+Đặt k = -m, khi m: -∞→-2 thì k: +∞→2:
+   = Σ_{k=2}^{∞} (1/25)^k
+   = (1/25)²/(1 - 1/25) = (1/625)/(24/25) = 1/600</div>
+
+    <div class="result-box">
+      <div class="result-label">Tổng năng lượng</div>
+      E = E₁ + E₂ = 4/3 + 1/600 = 800/600 + 1/600 = 801/600 = <strong>267/200 ≈ 1.335</strong>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Kết luận</div>
+      E = 267/200 < ∞ → <strong>x(n) là dãy năng lượng hữu hạn</strong> (energy signal).<br>
+      Vì E hữu hạn và công suất trung bình P = lim(1/N)·E = 0, đây là <em>tín hiệu năng lượng</em>.
+    </div>
+
+    <canvas id="c1b" width="700" height="240"></canvas>
+    <div class="fig-caption">Hình 1.1b – Dãy x(n) (minh họa n = -5 đến 5)</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  CÂU 2.1                                              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="cau">
+  <div class="cau-title">Câu 2.1 (3,0 đ) [CLO2]</div>
+
+  <p>Hệ thống nối tiếp: x(n) → h₁(n) → h₂(n) → y(n)</p>
+  <div class="math-block">h₁(n) = (3/4)ⁿ u(n),   h₂(n) = (1/2)ⁿ u(n)</div>
+
+  <!-- PHẦN A -->
+  <div class="phan">
+    <div class="phan-title">a) Đáp ứng tần số H(eʲω)</div>
+
+    <p>Hệ thống nối tiếp có đáp ứng xung tổng hợp h(n) = h₁(n) * h₂(n)</p>
+    <p>Đáp ứng tần số tổng: H(eʲω) = H₁(eʲω) · H₂(eʲω)</p>
+
+    <div class="math-block">DTFT của aⁿu(n):   Σ aⁿ e^(-jωn) = 1/(1 - a·e^(-jω)),  |a| < 1
+
+H₁(eʲω) = 1 / (1 - (3/4)e^(-jω))
+
+H₂(eʲω) = 1 / (1 - (1/2)e^(-jω))</div>
+
+    <div class="result-box">
+      <div class="result-label">Đáp ứng tần số hệ thống</div>
+      H(eʲω) = H₁(eʲω) · H₂(eʲω)
+             = 1 / [(1 - (3/4)e^(-jω)) · (1 - (1/2)e^(-jω))]
+    </div>
+
+    <canvas id="c2a_mag" width="700" height="220"></canvas>
+    <div class="fig-caption">Hình 2.1a – Biên độ |H(eʲω)|</div>
+
+    <canvas id="c2a_phase" width="700" height="200"></canvas>
+    <div class="fig-caption">Hình 2.1a – Pha ∠H(eʲω)</div>
+  </div>
+
+  <!-- PHẦN B -->
+  <div class="phan">
+    <div class="phan-title">b) Xét tính ổn định</div>
+
+    <div class="math-block">Điều kiện ổn định (BIBO): Σ |h(n)| < ∞
+
+h(n) = h₁(n) * h₂(n): tìm bằng phân phân số từng phần.
+
+H(z) = 1/[(1-(3/4)z⁻¹)(1-(1/2)z⁻¹)]
+     = A/(1-(3/4)z⁻¹) + B/(1-(1/2)z⁻¹)
+
+A = 1/(1-1/2·(4/3)) = 1/(1-2/3) = 3  ... thực ra dùng công thức:
+A(1-(1/2)z⁻¹) + B(1-(3/4)z⁻¹) = 1
+
+Tại z=3/4:  A(1-2/3) = 1  →  A·(1/3) = 1  →  A = 3  ... 
+Chú ý: tại z=(1/2)⁻¹=(2):  B(1-3/2) = 1  →  B·(-1/2) = 1  → B = -2
+
+Vậy: H(z) = 3/(1-(3/4)z⁻¹) - 2/(1-(1/2)z⁻¹)
+
+→ h(n) = [3·(3/4)ⁿ - 2·(1/2)ⁿ] u(n)</div>
+
+    <div class="math-block">Kiểm tra ổn định:
+Σ|h(n)| ≤ 3·Σ(3/4)ⁿ + 2·Σ(1/2)ⁿ  (n=0..∞)
+        = 3·1/(1-3/4) + 2·1/(1-1/2)
+        = 3·4 + 2·2 = 12 + 4 = 16 < ∞</div>
+
+    <div class="note">
+      <div class="note-title">Kết luận</div>
+      Hệ thống <strong>ổn định BIBO</strong> vì Σ|h(n)| = 16 &lt; ∞.<br>
+      Cũng thấy qua z-transform: cả 2 cực z = 3/4 và z = 1/2 đều nằm trong vòng tròn đơn vị |z| &lt; 1.
+    </div>
+  </div>
+
+  <!-- PHẦN C -->
+  <div class="phan">
+    <div class="phan-title">c) Phương trình sai phân và sơ đồ thực hiện</div>
+
+    <div class="math-block">Từ H(z) = Y(z)/X(z) = 1/[(1-(3/4)z⁻¹)(1-(1/2)z⁻¹)]
+
+Khai triển mẫu số:
+  (1-(3/4)z⁻¹)(1-(1/2)z⁻¹) = 1 - (5/4)z⁻¹ + (3/8)z⁻²
+
+→  Y(z)[1 - (5/4)z⁻¹ + (3/8)z⁻²] = X(z)</div>
+
+    <div class="result-box">
+      <div class="result-label">Phương trình sai phân</div>
+      y(n) = (5/4)·y(n-1) - (3/8)·y(n-2) + x(n)
+    </div>
+
+    <p><strong>Sơ đồ thực hiện (Direct Form II):</strong></p>
+    <canvas id="c2c" width="700" height="380"></canvas>
+    <div class="fig-caption">Hình 2.1c – Sơ đồ thực hiện Direct Form II</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  CÂU 3.1                                              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="cau">
+  <div class="cau-title">Câu 3.1 (3,5 đ) [CLO3]</div>
+  <p>Thiết kế bộ lọc thông cao FIR pha tuyến tính dùng cửa sổ tam giác, N=9, f_c=3 kHz, f_s=8 kHz.</p>
+
+  <div class="phan">
+    <div class="phan-title">Các thông số</div>
+    <div class="math-block">N = 9  (bậc lọc, số hệ số = 9)
+f_c = 3 kHz,  f_s = 8 kHz
+ω_c = 2π·f_c/f_s = 2π·3/8 = 3π/4  (rad/mẫu)</div>
+  </div>
+
+  <div class="phan">
+    <div class="phan-title">Bước 1: Đáp ứng lý tưởng của bộ lọc thông cao</div>
+    <div class="math-block">H_d(eʲω) = 1,  ω_c ≤ |ω| ≤ π
+             0,  |ω| < ω_c
+
+Đáp ứng xung lý tưởng:
+h_d(n) = δ(n) - h_LP(n)
+
+Với h_LP(n) là bộ lọc thông thấp lý tưởng:
+h_LP(n) = ω_c/π · sinc(ω_c·n/π) = sin(ω_c·n)/(π·n),  n ≠ 0
+h_LP(0) = ω_c/π = 3/4
+
+→ h_d(n) = δ(n) - sin(3πn/4)/(π·n),  n ≠ 0
+   h_d(0) = 1 - 3/4 = 1/4</div>
+  </div>
+
+  <div class="phan">
+    <div class="phan-title">Bước 2: Cửa sổ tam giác Bartlett, N=9</div>
+    <div class="math-block">Cửa sổ Bartlett (tam giác) độ dài N=9:
+w(n) = 1 - |n - (N-1)/2| / ((N-1)/2),  0 ≤ n ≤ N-1
+     = 1 - |n - 4| / 4
+
+M = (N-1)/2 = 4  (trung tâm)
+
+n:  0     1     2     3     4     5     6     7     8
+w:  0    1/4   2/4   3/4    1    3/4   2/4   1/4    0
+    0   0.25  0.50  0.75  1.00  0.75  0.50  0.25   0</div>
+
+    <canvas id="c3_win" width="700" height="220"></canvas>
+    <div class="fig-caption">Hình 3.1a – Cửa sổ tam giác Bartlett (N=9)</div>
+  </div>
+
+  <div class="phan">
+    <div class="phan-title">Bước 3: Tính hệ số bộ lọc h(n) = h_d(n - M) · w(n)</div>
+    <div class="math-block">ω_c = 3π/4,  M = 4
+
+h_d(n-M) = h_d(n-4):
+  n=0: m=-4: h_d(-4) = -sin(-3π) / (-4π) = sin(3π)/(4π) = 0
+  n=1: m=-3: h_d(-3) = -sin(-9π/4)/(-3π) = -sin(9π/4)/(3π) = -sin(π/4)/(3π) = -(√2/2)/(3π) ≈ -0.07503
+  n=2: m=-2: h_d(-2) = -sin(-3π/2)/(-2π) = -sin(3π/2)/(2π) = 1/(2π) ≈  0.15915
+  n=3: m=-1: h_d(-1) = -sin(-3π/4)/(-π) = -sin(3π/4)/π = -(√2/2)/π ≈ -0.22508
+  n=4: m= 0: h_d(0)  = 1 - 3/4 = 0.25000
+  n=5: m= 1: h_d(1)  = -sin(3π/4)/π        ≈ -0.22508
+  n=6: m= 2: h_d(2)  = -sin(3π/2)/(2π)     ≈  0.15915
+  n=7: m= 3: h_d(3)  = -sin(9π/4)/(3π)     ≈ -0.07503
+  n=8: m= 4: h_d(4)  = -sin(3π)/(4π) = 0</div>
+
+    <div class="math-block">h(n) = h_d(n-4) · w(n):
+
+n   h_d(n-4)    w(n)     h(n)
+0    0.00000     0      0.00000
+1   -0.07503    0.25   -0.01876
+2    0.15915    0.50    0.07958
+3   -0.22508    0.75   -0.16881
+4    0.25000    1.00    0.25000
+5   -0.22508    0.75   -0.16881
+6    0.15915    0.50    0.07958
+7   -0.07503    0.25   -0.01876
+8    0.00000     0      0.00000</div>
+
+    <div class="result-box">
+      <div class="result-label">Hệ số bộ lọc h(n)</div>
+      h = [0, -0.01876, 0.07958, -0.16881, 0.25000, -0.16881, 0.07958, -0.01876, 0]
+      (đối xứng quanh n=4 → pha tuyến tính ✓)
+    </div>
+
+    <canvas id="c3_coef" width="700" height="220"></canvas>
+    <div class="fig-caption">Hình 3.1b – Hệ số h(n) của bộ lọc</div>
+  </div>
+
+  <div class="phan">
+    <div class="phan-title">Bước 4: Đáp ứng tần số</div>
+    <canvas id="c3_freq" width="700" height="250"></canvas>
+    <div class="fig-caption">Hình 3.1c – Đáp ứng biên độ |H(eʲω)| (ω: 0 → π)</div>
+  </div>
+
+  <div class="phan">
+    <div class="phan-title">Bước 5: Phương trình sai phân</div>
+    <div class="result-box">
+      <div class="result-label">Phương trình sai phân</div>
+      y(n) = h(0)·x(n) + h(1)·x(n-1) + ... + h(8)·x(n-8)
+           = -0.01876·x(n-1) + 0.07958·x(n-2) - 0.16881·x(n-3)
+             + 0.25·x(n-4) - 0.16881·x(n-5) + 0.07958·x(n-6)
+             - 0.01876·x(n-7)
+    </div>
+    <p>(h(0)=h(8)=0 nên không có số hạng x(n) và x(n-8))</p>
+  </div>
+
+  <div class="phan">
+    <div class="phan-title">Bước 6: Sơ đồ bộ lọc FIR</div>
+    <canvas id="c3_schema" width="700" height="320"></canvas>
+    <div class="fig-caption">Hình 3.1d – Sơ đồ bộ lọc FIR thông cao (dạng trực tiếp)</div>
+  </div>
+</div>
+
+</div><!-- end .page -->
+
+<script>
+// ─────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────
+const INK = '#1a1410', ACCENT = '#8b2c2c', BLUE = '#1e3a5f', GREEN = '#2d5a27', GOLD = '#b8860b';
+
+function setupCanvas(id) {
+  const c = document.getElementById(id);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  return { c, ctx, W: c.width, H: c.height };
+}
+
+function drawAxes(ctx, ox, oy, W, H, xLabel, yLabel, color='#333') {
+  ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(ox, oy - H); ctx.lineTo(ox, oy + 10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox - 10, oy); ctx.lineTo(ox + W, oy); ctx.stroke();
+  // arrows
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(ox, oy-H); ctx.lineTo(ox-4, oy-H+8); ctx.lineTo(ox+4, oy-H+8); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(ox+W, oy); ctx.lineTo(ox+W-8, oy-4); ctx.lineTo(ox+W-8, oy+4); ctx.fill();
+  ctx.font = '13px EB Garamond,Georgia,serif'; ctx.fillStyle = color;
+  ctx.fillText(xLabel, ox+W+4, oy+5);
+  ctx.fillText(yLabel, ox+6, oy-H-4);
+}
+
+function drawStem(ctx, x, y0, y1, color, r=4) {
+  ctx.strokeStyle = color; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(x, y1, r, 0, 2*Math.PI); ctx.fill();
+}
+
+function gridLine(ctx, x1,y1,x2,y2) {
+  ctx.strokeStyle='#ddd'; ctx.lineWidth=0.7;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+}
+
+// ─────────────────────────────────────
+// CÂU 1A – tích chập x3(n)
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c1a');
+  const vals = {'-1':1, '0':2.5, '1':1.5, '2':0.5, '3':0.5, '4':-0.5, '5':-1.5, '6':-0.5};
+  const ns = [-1,0,1,2,3,4,5,6];
+  const pad = 50, plotW = W-pad*2, plotH = H-70;
+  const ox = pad+20, oy = pad+plotH*0.55;
+  const xStep = plotW/10;
+  const yScale = 60;
+
+  // grid
+  for(let v=-2;v<=3;v++) { gridLine(ctx, ox-10, oy-v*yScale, ox+plotW, oy-v*yScale); }
+
+  drawAxes(ctx, ox, oy, plotW-10, plotH-10, 'n', 'x₃(n)', INK);
+
+  // y ticks
+  ctx.font='11px JetBrains Mono,monospace'; ctx.fillStyle='#555'; ctx.textAlign='right';
+  [-1,1,2,3].forEach(v => {
+    ctx.fillText(v, ox-6, oy-v*yScale+4);
+    ctx.strokeStyle='#bbb'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(ox-3, oy-v*yScale); ctx.lineTo(ox+3, oy-v*yScale); ctx.stroke();
+  });
+
+  ns.forEach((n,i) => {
+    const x = ox + (n+2)*xStep;
+    const val = vals[String(n)];
+    drawStem(ctx, x, oy, oy - val*yScale, ACCENT);
+    ctx.fillStyle=INK; ctx.font='11px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText(n, x, oy+16);
+    ctx.fillStyle=BLUE;
+    ctx.fillText(val%1===0? val : val.toFixed(1), x, oy - val*yScale - 8*(val>=0?1:-1));
+  });
+
+  ctx.fillStyle='#333'; ctx.font='13px EB Garamond,Georgia,serif'; ctx.textAlign='center';
+  ctx.fillText('x₃(n) = x₁(n) * x₂(n)', W/2, H-8);
+})();
+
+// ─────────────────────────────────────
+// CÂU 1B – dãy x(n)
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c1b');
+  function xn(n) {
+    if(n>=0) return Math.pow(0.5,n);
+    return Math.pow(5, n-1);
+  }
+  const ns = [-5,-4,-3,-2,-1,0,1,2,3,4,5];
+  const pad=50, plotW=W-pad*2, plotH=H-60;
+  const ox=pad+30, oy=pad+plotH*0.8;
+  const xStep=plotW/12;
+  const yScale=plotH*0.6;
+
+  drawAxes(ctx, ox, oy, plotW, plotH*0.8, 'n', 'x(n)', INK);
+
+  ctx.font='11px JetBrains Mono,monospace'; ctx.fillStyle='#555'; ctx.textAlign='right';
+  [0.5,1].forEach(v=>{ 
+    ctx.fillText(v, ox-6, oy-v*yScale+4);
+    ctx.strokeStyle='#ccc'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(ox-3,oy-v*yScale); ctx.lineTo(ox+3,oy-v*yScale); ctx.stroke();
+  });
+
+  ns.forEach(n => {
+    const val = xn(n);
+    const x = ox + (n+6)*xStep;
+    const color = n<0 ? GREEN : BLUE;
+    drawStem(ctx, x, oy, oy-val*yScale, color, 3.5);
+    ctx.fillStyle=INK; ctx.font='11px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText(n, x, oy+16);
+  });
+
+  // legend
+  ctx.font='13px EB Garamond,Georgia,serif';
+  ctx.fillStyle=GREEN; ctx.fillText('● n<0: 5^(n-1)', W-200, 30);
+  ctx.fillStyle=BLUE;  ctx.fillText('● n≥0: (1/2)^n', W-200, 50);
+})();
+
+// ─────────────────────────────────────
+// CÂU 2A – magnitude response
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c2a_mag');
+  const pad=50, plotW=W-pad*2, plotH=H-50;
+  const ox=pad, oy=H-30;
+
+  function mag(w) {
+    const a = 0.75, b = 0.5;
+    const reA = 1 - a*Math.cos(w), imA = a*Math.sin(w);
+    const reB = 1 - b*Math.cos(w), imB = b*Math.sin(w);
+    const denRe = reA*reB - imA*imB, denIm = reA*imB + imA*reB;
+    return 1/Math.sqrt(denRe*denRe + denIm*denIm);
+  }
+
+  const yScale = (plotH-20)/20;
+  drawAxes(ctx, ox, oy-plotH+10, plotW, plotH-15, 'ω', '|H(eʲω)|', INK);
+
+  // x ticks
+  ctx.font='11px JetBrains Mono,monospace'; ctx.fillStyle='#555'; ctx.textAlign='center';
+  const ticks = [[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π']];
+  ticks.forEach(([v,lab]) => {
+    const x = ox + (v/Math.PI)*plotW;
+    ctx.fillText(lab, x, oy+14);
+    ctx.strokeStyle='#ddd'; ctx.lineWidth=0.7;
+    ctx.beginPath(); ctx.moveTo(x, oy-plotH+10); ctx.lineTo(x, oy); ctx.stroke();
+  });
+
+  ctx.strokeStyle=ACCENT; ctx.lineWidth=2;
+  ctx.beginPath();
+  const steps=400;
+  for(let i=0;i<=steps;i++) {
+    const w=i/steps*Math.PI;
+    const m=mag(w);
+    const x=ox+(w/Math.PI)*plotW;
+    const y=oy-Math.min(m*yScale, plotH-20);
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle='#333'; ctx.font='12px EB Garamond,Georgia,serif'; ctx.textAlign='left';
+  ctx.fillText('(ω_c = 3π/4 →  f_c/f_s·2π)', ox+plotW*0.6, oy-plotH*0.6);
+})();
+
+// ─────────────────────────────────────
+// CÂU 2A – phase response
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c2a_phase');
+  const pad=50, plotW=W-pad*2, plotH=H-40;
+  const ox=pad, oy=H/2+10;
+
+  function phase(w) {
+    const a=0.75, b=0.5;
+    const reA=1-a*Math.cos(w), imA=a*Math.sin(w);
+    const reB=1-b*Math.cos(w), imB=b*Math.sin(w);
+    const denRe=reA*reB-imA*imB, denIm=reA*imB+imA*reB;
+    return -Math.atan2(denIm, denRe);
+  }
+
+  drawAxes(ctx, ox, oy, plotW, plotH/2-5, 'ω', '∠H', INK);
+
+  const yScale=(plotH/2-10)/2;
+  ctx.font='11px JetBrains Mono,monospace'; ctx.fillStyle='#555'; ctx.textAlign='center';
+  [[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π']].forEach(([v,lab])=>{
+    const x=ox+(v/Math.PI)*plotW;
+    ctx.fillText(lab, x, oy+14);
+    gridLine(ctx, x, oy-plotH/2, x, oy+10);
+  });
+  ctx.textAlign='right';
+  ctx.fillText('π', ox-4, oy-yScale+4);
+  ctx.fillText('-π', ox-4, oy+yScale+4);
+
+  ctx.strokeStyle=BLUE; ctx.lineWidth=2;
+  ctx.beginPath();
+  for(let i=0;i<=400;i++){
+    const w=i/400*Math.PI;
+    const p=phase(w);
+    const x=ox+(w/Math.PI)*plotW;
+    const y=oy-p*yScale/Math.PI;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+})();
+
+// ─────────────────────────────────────
+// CÂU 2C – Direct Form II block diagram
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c2c');
+  ctx.font = '14px EB Garamond,Georgia,serif';
+  ctx.fillStyle = INK;
+
+  // Layout: Direct Form II for IIR 2nd order
+  // y(n) = 5/4·y(n-1) - 3/8·y(n-2) + x(n)
+  // w(n) = x(n) + 5/4·w(n-1) - 3/8·w(n-2)
+  // y(n) = w(n)
+
+  const bx = 60, by = 60;
+
+  function box(ctx, x, y, w, h, label, sub='') {
+    ctx.strokeStyle=INK; ctx.lineWidth=1.8;
+    ctx.strokeRect(x, y, w, h);
+    ctx.fillStyle='#fafaf5';
+    ctx.fillRect(x+1,y+1,w-2,h-2);
+    ctx.fillStyle=INK;
+    ctx.font='13px JetBrains Mono,monospace';
+    ctx.textAlign='center';
+    ctx.fillText(label, x+w/2, y+h/2+5);
+    if(sub){
+      ctx.font='11px EB Garamond,Georgia,serif';
+      ctx.fillText(sub, x+w/2, y+h/2+20);
+    }
+  }
+
+  function arrow(ctx, x1,y1,x2,y2,label=''){
+    ctx.strokeStyle='#333'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    const angle=Math.atan2(y2-y1,x2-x1);
+    ctx.fillStyle='#333';
+    ctx.beginPath();
+    ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-8*Math.cos(angle-0.3),y2-8*Math.sin(angle-0.3));
+    ctx.lineTo(x2-8*Math.cos(angle+0.3),y2-8*Math.sin(angle+0.3));
+    ctx.closePath(); ctx.fill();
+    if(label){
+      ctx.font='12px EB Garamond,Georgia,serif'; ctx.fillStyle=ACCENT; ctx.textAlign='center';
+      ctx.fillText(label,(x1+x2)/2,(y1+y2)/2-6);
+    }
+  }
+
+  function sumNode(ctx, cx, cy, r=12) {
+    ctx.strokeStyle=INK; ctx.lineWidth=1.8;
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI); ctx.fill();
+    ctx.fillStyle=INK; ctx.font='18px Georgia';
+    ctx.textAlign='center'; ctx.fillText('Σ', cx, cy+7);
+    ctx.strokeStyle=INK;
+  }
+
+  // Nodes
+  const sum1x=160, sumy=170;
+  const z1x=280, z1y=130, z1w=60, z1h=35;
+  const z2x=280, z2y=220, z2w=60, z2h=35;
+  const sum2x=430, sum2y=170;
+
+  // x(n) input
+  arrow(ctx, 30, sumy, sum1x-12, sumy, 'x(n)');
+  sumNode(ctx, sum1x, sumy);
+
+  // forward path
+  arrow(ctx, sum1x+12, sumy, sum2x-12, sumy);
+
+  // w(n) to z⁻¹
+  arrow(ctx, (sum1x+sum2x)/2, sumy, z1x, z1y+35/2+2);
+  box(ctx, z1x, z1y, z1w, z1h, 'z⁻¹');
+  arrow(ctx, z1x, z1y+z1h/2+20, z2x, z2y+2);
+  box(ctx, z2x, z2y, z2w, z2h, 'z⁻¹');
+
+  // feedback from z1 to sum1
+  ctx.strokeStyle=GREEN; ctx.lineWidth=1.5; ctx.setLineDash([4,3]);
+  ctx.beginPath();
+  ctx.moveTo(z1x, z1y+z1h/2);
+  ctx.lineTo(z1x-60, z1y+z1h/2);
+  ctx.lineTo(z1x-60, sumy);
+  ctx.lineTo(sum1x-12, sumy+4);
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle=GREEN; ctx.font='12px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText('5/4', z1x-30, z1y+z1h/2-8);
+
+  ctx.strokeStyle=ACCENT; ctx.lineWidth=1.5; ctx.setLineDash([4,3]);
+  ctx.beginPath();
+  ctx.moveTo(z2x, z2y+z2h/2);
+  ctx.lineTo(z2x-70, z2y+z2h/2);
+  ctx.lineTo(z2x-70, sumy+8);
+  ctx.lineTo(sum1x-8, sumy+6);
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle=ACCENT; ctx.font='12px JetBrains Mono';
+  ctx.fillText('-3/8', z2x-35, z2y+z2h/2+16);
+
+  // output
+  sumNode(ctx, sum2x, sum2y);
+  arrow(ctx, sum2x+12, sum2y, 640, sum2y, 'y(n)');
+  ctx.fillStyle='#333'; ctx.font='13px EB Garamond,Georgia,serif'; ctx.textAlign='left';
+  ctx.fillText('y(n)', 645, sum2y+5);
+
+  // label
+  ctx.fillStyle='#888'; ctx.font='12px EB Garamond,Georgia,serif'; ctx.textAlign='center';
+  ctx.fillText('w(n)', (sum1x+sum2x)/2, sumy-15);
+  ctx.fillText('Direct Form II – y(n) = (5/4)y(n-1) − (3/8)y(n-2) + x(n)', W/2, H-12);
+})();
+
+// ─────────────────────────────────────
+// CÂU 3 – Cửa sổ tam giác
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c3_win');
+  const ns=[0,1,2,3,4,5,6,7,8];
+  const ws=[0,0.25,0.5,0.75,1,0.75,0.5,0.25,0];
+  const pad=50,plotW=W-pad*2,plotH=H-50;
+  const ox=pad+20, oy=H-30;
+  const xStep=plotW/10, yScale=(plotH-20);
+
+  drawAxes(ctx, ox, oy-plotH+10, plotW, plotH-10, 'n', 'w(n)', INK);
+
+  // guideline 
+  gridLine(ctx, ox, oy-yScale, ox+plotW, oy-yScale);
+  ctx.fillStyle='#aaa'; ctx.font='11px JetBrains Mono'; ctx.textAlign='right';
+  ctx.fillText('1', ox-5, oy-yScale+4);
+
+  ns.forEach((n,i)=>{
+    const x=ox+(n+1)*xStep;
+    const val=ws[i];
+    drawStem(ctx, x, oy, oy-val*yScale, GOLD, 4);
+    ctx.fillStyle=INK; ctx.font='11px JetBrains Mono'; ctx.textAlign='center';
+    ctx.fillText(n, x, oy+16);
+    ctx.fillStyle='#555';
+    ctx.fillText(val.toFixed(2), x, oy-val*yScale-8);
+  });
+
+  // triangle envelope
+  ctx.strokeStyle='#d0c080'; ctx.lineWidth=1; ctx.setLineDash([5,4]);
+  ctx.beginPath();
+  ns.forEach((n,i)=>{
+    const x=ox+(n+1)*xStep;
+    i===0?ctx.moveTo(x,oy-ws[i]*yScale):ctx.lineTo(x,oy-ws[i]*yScale);
+  });
+  ctx.stroke(); ctx.setLineDash([]);
+})();
+
+// ─────────────────────────────────────
+// CÂU 3 – Hệ số h(n)
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c3_coef');
+  const hn=[0,-0.01876,0.07958,-0.16881,0.25,-0.16881,0.07958,-0.01876,0];
+  const ns=[0,1,2,3,4,5,6,7,8];
+  const pad=50, plotW=W-pad*2, plotH=H-50;
+  const ox=pad+20, oy=H/2+10;
+  const xStep=plotW/10, yScale=plotH*0.7;
+
+  gridLine(ctx, ox, oy-yScale*0.3, ox+plotW, oy-yScale*0.3);
+  gridLine(ctx, ox, oy+yScale*0.2, ox+plotW, oy+yScale*0.2);
+  ctx.fillStyle='#aaa'; ctx.font='11px JetBrains Mono'; ctx.textAlign='right';
+  ctx.fillText('0.25', ox-5, oy-yScale*0.3+4);
+
+  drawAxes(ctx, ox, oy, plotW, plotH*0.5, 'n', 'h(n)', INK);
+
+  ns.forEach((n,i)=>{
+    const x=ox+(n+1)*xStep;
+    const val=hn[i];
+    const color=val>=0?BLUE:ACCENT;
+    drawStem(ctx, x, oy, oy-val*yScale, color, 4);
+    ctx.fillStyle=INK; ctx.font='11px JetBrains Mono'; ctx.textAlign='center';
+    ctx.fillText(n, x, oy+16);
+    if(Math.abs(val)>0.001){
+      ctx.fillStyle='#444'; ctx.font='10px JetBrains Mono';
+      const offset = val>0?-12:14;
+      ctx.fillText(val.toFixed(4), x, oy-val*yScale+offset);
+    }
+  });
+})();
+
+// ─────────────────────────────────────
+// CÂU 3 – Đáp ứng tần số
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c3_freq');
+  const hn=[0,-0.01876,0.07958,-0.16881,0.25,-0.16881,0.07958,-0.01876,0];
+  const N=hn.length;
+  const pad=50,plotW=W-pad*2,plotH=H-50;
+  const ox=pad,oy=H-30;
+  const yScale=(plotH-20);
+
+  function Hmag(w){
+    let re=0,im=0;
+    hn.forEach((h,n)=>{re+=h*Math.cos(w*n); im-=h*Math.sin(w*n);});
+    return Math.sqrt(re*re+im*im);
+  }
+
+  drawAxes(ctx, ox, oy-plotH+10, plotW, plotH-10, 'ω (rad)', '|H(eʲω)|', INK);
+
+  // cutoff line
+  const wc=3*Math.PI/4;
+  ctx.strokeStyle='#c8a040'; ctx.lineWidth=1; ctx.setLineDash([6,4]);
+  const xc=ox+(wc/Math.PI)*plotW;
+  ctx.beginPath(); ctx.moveTo(xc, oy-plotH+10); ctx.lineTo(xc, oy); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle=GOLD; ctx.font='11px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText('ω_c=3π/4', xc, oy-plotH+20);
+
+  // -3dB line
+  ctx.strokeStyle='#aab'; ctx.lineWidth=0.8; ctx.setLineDash([4,4]);
+  const y3db = oy - (1/Math.sqrt(2))*yScale*0.9;
+  ctx.beginPath(); ctx.moveTo(ox,y3db); ctx.lineTo(ox+plotW,y3db); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#aaa'; ctx.font='10px JetBrains Mono'; ctx.textAlign='left';
+  ctx.fillText('−3dB', ox+4, y3db-3);
+
+  // x ticks
+  ctx.font='11px JetBrains Mono'; ctx.fillStyle='#555'; ctx.textAlign='center';
+  [[0,'0'],[Math.PI/4,'π/4'],[Math.PI/2,'π/2'],[3*Math.PI/4,'3π/4'],[Math.PI,'π']].forEach(([v,lab])=>{
+    const x=ox+(v/Math.PI)*plotW;
+    ctx.fillText(lab, x, oy+14);
+    gridLine(ctx, x, oy-plotH+10, x, oy);
+  });
+
+  // response curve
+  ctx.strokeStyle=ACCENT; ctx.lineWidth=2.5;
+  ctx.beginPath();
+  for(let i=0;i<=500;i++){
+    const w=i/500*Math.PI;
+    const m=Hmag(w);
+    const x=ox+(w/Math.PI)*plotW;
+    const y=oy-Math.min(m*yScale*0.9, plotH-20);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+
+  // y labels
+  ctx.font='11px JetBrains Mono'; ctx.fillStyle='#555'; ctx.textAlign='right';
+  [0.5,1].forEach(v=>{
+    ctx.fillText(v.toFixed(1), ox-5, oy-v*yScale*0.9+4);
+    gridLine(ctx, ox, oy-v*yScale*0.9, ox+plotW, oy-v*yScale*0.9);
+  });
+})();
+
+// ─────────────────────────────────────
+// CÂU 3 – Sơ đồ FIR
+// ─────────────────────────────────────
+(function(){
+  const {ctx, W, H} = setupCanvas('c3_schema');
+  ctx.font='12px EB Garamond,Georgia,serif';
+
+  const hn=[0,-0.01876,0.07958,-0.16881,0.25,-0.16881,0.07958,-0.01876,0];
+  const coefs=['-','−0.019','0.080','−0.169','0.250','−0.169','0.080','−0.019','-'];
+
+  // Tapped delay line
+  const N=9, delayH=45, delayW=55;
+  const startX=20, y_delay=40;
+  const y_mult=130, y_sum=220, y_out=280;
+
+  // Input
+  ctx.strokeStyle='#333'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(startX, y_delay+delayH/2); ctx.lineTo(startX+30, y_delay+delayH/2); ctx.stroke();
+  ctx.fillStyle=INK; ctx.font='12px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText('x(n)', startX+15, y_delay+delayH/2-8);
+
+  const boxX=[], boxCX=[];
+  for(let i=0;i<N;i++){
+    const bx = startX + 30 + i*(delayW+8);
+    boxX.push(bx);
+    boxCX.push(bx+delayW/2);
+    // delay box (except first)
+    if(i<N){
+      ctx.strokeStyle=INK; ctx.lineWidth=1.5;
+      ctx.strokeRect(bx, y_delay, delayW, delayH);
+      ctx.fillStyle='#fafaf5'; ctx.fillRect(bx+1,y_delay+1,delayW-2,delayH-2);
+      ctx.fillStyle=INK; ctx.font='12px JetBrains Mono'; ctx.textAlign='center';
+      ctx.fillText(i===0?'x(n)':`z⁻¹`, bx+delayW/2, y_delay+delayH/2+5);
+    }
+    // arrow between delays
+    if(i<N-1){
+      const nx = bx+delayW;
+      ctx.strokeStyle='#333'; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.moveTo(nx, y_delay+delayH/2); ctx.lineTo(nx+8, y_delay+delayH/2); ctx.stroke();
+    }
+    // vertical tap line
+    ctx.strokeStyle='#555'; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(bx+delayW/2, y_delay+delayH); ctx.lineTo(bx+delayW/2, y_mult-15); ctx.stroke();
+    // coefficient box
+    ctx.strokeStyle=ACCENT; ctx.lineWidth=1.2;
+    ctx.strokeRect(bx+delayW/2-22, y_mult-15, 44, 26);
+    ctx.fillStyle='#fff8f0'; ctx.fillRect(bx+delayW/2-21,y_mult-14,42,24);
+    ctx.fillStyle=ACCENT; ctx.font='10px JetBrains Mono'; ctx.textAlign='center';
+    ctx.fillText(coefs[i], bx+delayW/2, y_mult);
+    // line to sum
+    ctx.strokeStyle='#555'; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(bx+delayW/2, y_mult+11); ctx.lineTo(bx+delayW/2, y_sum-12); ctx.stroke();
+  }
+
+  // Summation node
+  const sumCx = startX+30 + (N-1)*(delayW+8)/2 + delayW/2;
+  ctx.strokeStyle=INK; ctx.lineWidth=1.8;
+  ctx.beginPath(); ctx.arc(sumCx, y_sum, 15, 0, 2*Math.PI); ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(sumCx,y_sum,15,0,2*Math.PI); ctx.fill();
+  ctx.fillStyle=INK; ctx.font='18px Georgia'; ctx.textAlign='center';
+  ctx.fillText('Σ', sumCx, y_sum+7);
+
+  // horizontal summing bus
+  ctx.strokeStyle='#aaa'; ctx.lineWidth=1;
+  const leftX = boxCX[0], rightX = boxCX[N-1];
+  ctx.beginPath(); ctx.moveTo(leftX, y_sum-12); ctx.lineTo(rightX, y_sum-12); ctx.stroke();
+
+  // output
+  ctx.strokeStyle='#333'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(sumCx, y_sum+15); ctx.lineTo(sumCx, y_out); ctx.stroke();
+  ctx.fillStyle='#333';
+  ctx.beginPath(); ctx.moveTo(sumCx, y_out); ctx.lineTo(sumCx-5, y_out-8); ctx.lineTo(sumCx+5, y_out-8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=INK; ctx.font='13px EB Garamond,Georgia,serif'; ctx.textAlign='center';
+  ctx.fillText('y(n)', sumCx, y_out+16);
+
+  ctx.fillStyle='#888'; ctx.font='11px EB Garamond,Georgia,serif'; ctx.textAlign='center';
+  ctx.fillText('Bộ lọc FIR Thông Cao — Direct Form I (N=9, Bartlett window)', W/2, H-8);
+})();
+</script>
+</body>
+</html>
